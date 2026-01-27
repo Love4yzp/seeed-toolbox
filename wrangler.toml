@@ -1,0 +1,15 @@
+name = "seeed-solution-toolbox"
+compatibility_date = "2026-01-26"
+
+[assets]
+directory = "dist"
+
+[[redirects]]
+from = "/lab/config-generator"
+to = "/tools/esphome-config/"
+status = 301
+
+[[redirects]]
+from = "/lab/config-generator/*"
+to = "/tools/esphome-config/"
+status = 301
