@@ -1,0 +1,37 @@
+id: t1000-homeassistant
+name: T1000 → Home Assistant
+description: 将 T1000 数据推送到 HA
+deviceId: t1000-e
+templateId: t1000-homeassistant
+
+parameters:
+  - name: mqtt_broker
+    type: string
+    label: MQTT Broker 地址
+    placeholder: "192.168.1.100"
+    required: true
+  - name: mqtt_port
+    type: number
+    label: MQTT 端口
+    default: 1883
+  - name: mqtt_topic
+    type: string
+    label: 订阅 Topic
+    placeholder: "lorawan/+/up"
+    required: true
+  - name: ha_url
+    type: string
+    label: Home Assistant URL
+    placeholder: "http://homeassistant.local:8123"
+    required: true
+  - name: ha_token
+    type: password
+    label: Long-Lived Access Token
+    required: true
+  - name: device_name
+    type: string
+    label: 设备名称
+    default: "T1000 Tracker"
+
+dependencies:
+  - node-red-contrib-home-assistant-websocket

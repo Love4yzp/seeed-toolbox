@@ -1,0 +1,9 @@
+id: t1000-e
+name: SenseCAP T1000-E
+vendor: seeed
+icon: 📍
+description: LoRaWAN GPS 追踪器
+tags:
+  - lorawan
+  - gps
+  - tracker
