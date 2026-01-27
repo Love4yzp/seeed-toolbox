@@ -1,0 +1,37 @@
+/* CSS Variables - Extracted from config-generator/src/style.css */
+
+:root {
+  /* Typography */
+  --font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --line-height: 1.5;
+  --font-weight-normal: 400;
+  --font-weight-bold: 600;
+
+  /* Colors - Dark Theme */
+  --color-text-primary: rgba(255, 255, 255, 0.87);
+  --color-text-secondary: #aaa;
+  --color-bg-root: #242424;
+  --color-bg-primary: #1e1e1e;
+  --color-bg-secondary: #1a1a1a;
+  --color-bg-tertiary: #2a2a2a;
+
+  /* UI Colors */
+  --color-border: #333;
+  --color-border-secondary: #444;
+  --color-input-bg: #333;
+  --color-button-primary: #4CAF50;
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 10px;
+  --spacing-md: 12px;
+  --spacing-lg: 15px;
+  --spacing-xl: 20px;
+
+  /* Border Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+
+  /* Transitions */
+  --transition-normal: 0.2s;
+}

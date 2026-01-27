@@ -1,0 +1,102 @@
+@import './variables.css';
+
+:root {
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-normal);
+
+  color-scheme: light dark;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-root);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.sidebar {
+  width: 350px;
+  background-color: var(--color-bg-secondary);
+  border-right: 1px solid var(--color-border);
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+}
+
+.main-content {
+  flex: 1;
+  background-color: var(--color-bg-primary);
+  position: relative;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-xl);
+}
+
+label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+input, select {
+  width: 100%;
+  padding: var(--spacing-xs);
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-sm);
+  color: white;
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-sm);
+  border: none;
+  font-weight: var(--font-weight-bold);
+  transition: opacity var(--transition-normal);
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--color-button-primary);
+  color: white;
+  width: 100%;
+}
+
+.component-card {
+  background: var(--color-bg-tertiary);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-sm);
+  border: 1px solid var(--color-border-secondary);
+}
+
+.component-card h4 {
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: 0.9rem;
+}
