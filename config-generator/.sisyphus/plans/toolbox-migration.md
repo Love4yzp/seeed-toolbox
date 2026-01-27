@@ -133,7 +133,7 @@ Phase E: 部署和验证
 
 ---
 
-- [ ] 1. 创建基础目录结构
+- [x] 1. 创建基础目录结构
 
   **What to do**:
   - 创建 `src/layouts/`
@@ -160,14 +160,14 @@ Phase E: 部署和验证
   ```
 
   **Acceptance Criteria**:
-  - [ ] 所有目录已创建
-  - [ ] 结构符合设计
+  - [x] 所有目录已创建
+  - [x] 结构符合设计
 
   **Commit**: NO (groups with 2)
 
 ---
 
-- [ ] 2. 迁移全局样式
+- [x] 2. 迁移全局样式
 
   **What to do**:
   - 复制 `config-generator/src/style.css` 到 `src/styles/global.css`
@@ -185,7 +185,7 @@ Phase E: 部署和验证
 
 ### Phase B: 创建共享基础设施
 
-- [ ] 3. 创建 BaseLayout
+- [x] 3. 创建 BaseLayout
 
   **What to do**:
   - 创建 `src/layouts/BaseLayout.astro`
@@ -218,13 +218,13 @@ Phase E: 部署和验证
   ```
 
   **Acceptance Criteria**:
-  - [ ] 文件存在并语法正确
+  - [x] 文件存在并语法正确
 
   **Commit**: NO (groups with 4, 5)
 
 ---
 
-- [ ] 4. 创建 ToolLayout
+- [x] 4. 创建 ToolLayout
 
   **What to do**:
   - 创建 `src/layouts/ToolLayout.astro`
@@ -259,14 +259,14 @@ Phase E: 部署和验证
   ```
 
   **Acceptance Criteria**:
-  - [ ] 文件存在
-  - [ ] 继承 BaseLayout
+  - [x] 文件存在
+  - [x] 继承 BaseLayout
 
   **Commit**: NO (groups with 3, 5)
 
 ---
 
-- [ ] 5. 创建共享 UI 组件
+- [x] 5. 创建共享 UI 组件
 
   **What to do**:
   - 创建 `src/components/ToolCard.astro` - 工具卡片
@@ -320,7 +320,7 @@ Phase E: 部署和验证
 
 ### Phase C: 迁移 ESPHome 工具
 
-- [ ] 6. 创建工具元信息和注册表
+- [x] 6. 创建工具元信息和注册表
 
   **What to do**:
   - 创建 `src/tools/esphome-config/meta.ts`
@@ -368,7 +368,7 @@ Phase E: 部署和验证
 
 ---
 
-- [ ] 7. 迁移 config-engine 逻辑
+- [x] 7. 迁移 config-engine 逻辑
 
   **What to do**:
   - 创建 `src/tools/esphome-config/logic/` 目录
@@ -394,7 +394,7 @@ Phase E: 部署和验证
 
 ---
 
-- [ ] 8. 创建 Nanostores 状态管理
+- [x] 8. 创建 Nanostores 状态管理
 
   **What to do**:
   - 创建 `src/tools/esphome-config/stores/configStore.ts`
@@ -492,7 +492,7 @@ Phase E: 部署和验证
 
 ---
 
-- [ ] 9. 创建 Vue Islands 组件
+- [x] 9. 创建 Vue Islands 组件
 
   **What to do**:
   - 创建 `src/tools/esphome-config/components/ConfigSidebar.vue`
