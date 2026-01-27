@@ -1,4 +1,4 @@
-import * as Handlebars from 'handlebars';
+import Handlebars from 'handlebars';
 import type { InjectContext, InjectResult, CompilerError } from '../types';
 import { generateId } from '../id';
 

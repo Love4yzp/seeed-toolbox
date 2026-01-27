@@ -1,4 +1,5 @@
 import { meta as esphomeConfigMeta } from './esphome-config/meta';
+import { meta as nodeRedOrchestratorMeta } from './nodered-orchestration/meta';
 
 export interface ToolMeta {
   id: string;
@@ -11,6 +12,7 @@ export interface ToolMeta {
 
 export const tools: ToolMeta[] = [
   esphomeConfigMeta,
+  nodeRedOrchestratorMeta,
 ];
 
 export function getToolById(id: string) {

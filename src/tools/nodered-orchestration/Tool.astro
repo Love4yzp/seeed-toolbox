@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConfigPanel from './components/ConfigPanel.vue';
+import FlowPreview from './components/FlowPreview.vue';
 
 // Load Content Collections (build-time)
 const devices = await getCollection('devices');
@@ -27,25 +29,46 @@ const manifestData = {
     <h1>🔗 NodeRED 编排引擎</h1>
     <p>快速生成 Node-RED 流程配置，连接 IoT 设备到各种平台</p>
     
-    <!-- Vue Islands will be added in Tasks 9-10 -->
-    <div class="placeholder">
-      <p>ConfigPanel and FlowPreview components will be added here</p>
+    <div class="tool-layout">
+      <div class="config-panel">
+        <ConfigPanel client:load manifestData={manifestData} />
+      </div>
+      <div class="preview-panel">
+        <FlowPreview client:load />
+      </div>
     </div>
   </div>
 </BaseLayout>
 
 <style>
   .tool-container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 2rem;
   }
   
-  .placeholder {
-    padding: 2rem;
+  .tool-layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .config-panel {
     background: var(--color-bg-secondary);
     border-radius: 8px;
-    text-align: center;
-    color: var(--color-text-secondary);
+    padding: 1.5rem;
+  }
+  
+  .preview-panel {
+    background: var(--color-bg-secondary);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  
+  @media (max-width: 1024px) {
+    .tool-layout {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
