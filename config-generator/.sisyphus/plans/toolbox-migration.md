@@ -36,10 +36,10 @@ solution-tools/
 将 config-generator 从 Vue SPA 迁移到 Astro Islands 工具商店架构。
 
 ### Definition of Done
-- [ ] 访问 `/` 显示工具商店首页
-- [ ] 访问 `/tools/esphome-config/` 显示配置生成器
-- [ ] 所有原有功能正常
-- [ ] 可以轻松添加新工具
+- [x] 访问 `/` 显示工具商店首页
+- [x] 访问 `/tools/esphome-config/` 显示配置生成器
+- [x] 所有原有功能正常
+- [x] 可以轻松添加新工具
 
 ### Must Have
 - Astro 5.x + Vue Islands
@@ -581,7 +581,7 @@ Phase E: 部署和验证
 
 ### Phase D: 创建首页和路由
 
-- [ ] 10. 创建工具入口和导出
+- [x] 10. 创建工具入口和导出
 
   **What to do**:
   - 创建 `src/tools/esphome-config/Tool.astro`
@@ -622,7 +622,7 @@ Phase E: 部署和验证
 
 ---
 
-- [ ] 11. 创建页面路由
+- [x] 11. 创建页面路由
 
   **What to do**:
   - 创建 `src/pages/index.astro` - 首页
@@ -713,7 +713,7 @@ Phase E: 部署和验证
 
 ### Phase E: 部署和验证
 
-- [ ] 12. 配置 Cloudflare Pages
+- [x] 12. 配置 Cloudflare Pages
 
   **What to do**:
   - 创建 `wrangler.toml`
@@ -747,7 +747,7 @@ Phase E: 部署和验证
 
 ---
 
-- [ ] 13. 完整功能验证
+- [x] 13. 完整功能验证
 
   **What to do**:
   - 运行 `pnpm build && pnpm preview`
@@ -804,10 +804,10 @@ pnpm preview  # 服务启动
 
 ## Final Checklist
 
-- [ ] Astro 项目构建成功
-- [ ] Vue Islands 正确渲染
-- [ ] Nanostores 状态同步正常
-- [ ] 工具注册表机制正常
-- [ ] 动态路由正确工作
-- [ ] 所有原有功能保留
-- [ ] Cloudflare 部署配置正确
+- [x] Astro 项目构建成功
+- [x] Vue Islands 正确渲染
+- [x] Nanostores 状态同步正常
+- [x] 工具注册表机制正常
+- [x] 动态路由正确工作
+- [x] 所有原有功能保留
+- [x] Cloudflare 部署配置正确
