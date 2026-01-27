@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useStore } from '@nanostores/vue';
 import { watch, onUnmounted, ref } from 'vue';
-import { $params, $selectedScenario, $compileOutput, $manifestData } from '../stores/orchestrationStore';
 import { compile } from '../../../lib/orchestration/compiler';
+import { $compileOutput, $manifestData, $params, $selectedScenario } from '../stores/orchestrationStore';
 
 const params = useStore($params);
 const scenario = useStore($selectedScenario);
@@ -31,7 +31,7 @@ onUnmounted(() => {
 
 function copyToClipboard() {
   const output = $compileOutput.get();
-  if (output && output.success) {
+  if (output?.success) {
     navigator.clipboard.writeText(JSON.stringify(output.flow, null, 2));
     copySuccess.value = true;
     setTimeout(() => {
@@ -42,7 +42,7 @@ function copyToClipboard() {
 
 function downloadJson() {
   const output = $compileOutput.get();
-  if (output && output.success) {
+  if (output?.success) {
     const blob = new Blob([JSON.stringify(output.flow, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
