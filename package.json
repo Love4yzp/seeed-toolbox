@@ -1,0 +1,20 @@
+{
+  "name": "seeed-solution-toolbox",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "vue": "^3.5.0",
+    "nanostores": "^0.11.0",
+    "@nanostores/vue": "^0.10.0"
+  },
+  "devDependencies": {
+    "@astrojs/vue": "^5.0.0",
+    "typescript": "^5.3.0"
+  }
+}
