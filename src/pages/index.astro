@@ -1,6 +1,40 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { tools } from '../tools/_registry';
 ---
-<html>
-  <head><title>Seeed Toolbox</title></head>
-  <body><h1>Initializing...</h1></body>
-</html>
+
+<BaseLayout title="Seeed Solution Toolbox">
+  <main class="home">
+    <h1>🧰 Seeed Solution Toolbox</h1>
+    <p class="subtitle">AI 硬件配置 & IoT 开发工具集</p>
+    
+    <div class="tool-grid">
+      {tools.map(tool => (
+        <ToolCard 
+          id={tool.id}
+          name={tool.name}
+          description={tool.description}
+          icon={tool.icon}
+        />
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .home {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+  .subtitle {
+    color: #888;
+    margin-bottom: 40px;
+  }
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+</style>

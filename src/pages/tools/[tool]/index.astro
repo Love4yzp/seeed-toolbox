@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import { tools, getToolById } from '../../../tools/_registry';
+
+export function getStaticPaths() {
+  return tools.map(tool => ({
+    params: { tool: tool.id },
+  }));
+}
+
+const { tool: toolId } = Astro.params;
+const toolMeta = getToolById(toolId);
+
+if (!toolMeta) {
+  return Astro.redirect('/404');
+}
+
+// Dynamic import the tool component
+const toolModule = await import(`../../../tools/${toolId}/index.ts`);
+const ToolComponent = toolModule.Tool;
+---
+
+<ToolLayout title={toolMeta.name}>
+  <ToolComponent />
+</ToolLayout>

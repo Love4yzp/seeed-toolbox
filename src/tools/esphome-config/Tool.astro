@@ -1,0 +1,17 @@
+---
+import ConfigSidebar from './components/ConfigSidebar.vue';
+import YamlPreview from './components/YamlPreview.vue';
+---
+
+<div class="container">
+  <ConfigSidebar client:load />
+  <YamlPreview client:load />
+</div>
+
+<style>
+  .container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+  }
+</style>
