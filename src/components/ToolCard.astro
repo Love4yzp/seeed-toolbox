@@ -1,0 +1,33 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+}
+
+const { id, name, description, icon } = Astro.props;
+---
+
+<a href={`/tools/${id}/`} class="tool-card">
+  <span class="icon">{icon}</span>
+  <h3>{name}</h3>
+  <p>{description}</p>
+</a>
+
+<style>
+  .tool-card {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s;
+  }
+  .tool-card:hover {
+    transform: translateY(-4px);
+  }
+  .icon {
+    font-size: 2rem;
+  }
+</style>
