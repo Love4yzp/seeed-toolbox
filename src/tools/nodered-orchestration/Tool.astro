@@ -1,22 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolLayout from '../../layouts/ToolLayout.astro';
 import ConfigPanel from './components/ConfigPanel.vue';
 import FlowPreview from './components/FlowPreview.vue';
 
-// Load Content Collections (build-time)
 const devices = await getCollection('devices');
 const scenarios = await getCollection('scenarios');
 
-// Import template (static import)
 import { template as t1000HaTemplate } from './templates/t1000-homeassistant';
 
-// Build template map
 const templateMap: Record<string, string> = {
   't1000-homeassistant': t1000HaTemplate,
 };
 
-// Prepare manifestData for Vue Islands
 const manifestData = {
   devices: devices.map(d => d.data),
   scenarios: scenarios.map(s => s.data),
@@ -24,11 +20,12 @@ const manifestData = {
 };
 ---
 
-<BaseLayout title="NodeRED 编排引擎">
+<ToolLayout 
+  title="NodeRED 编排引擎" 
+  icon="🔗"
+  description="快速生成 Node-RED 流程配置，连接 IoT 设备到各种平台"
+>
   <div class="tool-container">
-    <h1>🔗 NodeRED 编排引擎</h1>
-    <p>快速生成 Node-RED 流程配置，连接 IoT 设备到各种平台</p>
-    
     <div class="tool-layout">
       <div class="config-panel">
         <ConfigPanel client:load manifestData={manifestData} />
@@ -38,32 +35,33 @@ const manifestData = {
       </div>
     </div>
   </div>
-</BaseLayout>
+</ToolLayout>
 
 <style>
   .tool-container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: var(--spacing-xl);
   }
   
   .tool-layout {
     display: grid;
     grid-template-columns: 400px 1fr;
-    gap: 2rem;
-    margin-top: 2rem;
+    gap: var(--spacing-xl);
   }
   
   .config-panel {
     background: var(--color-bg-secondary);
-    border-radius: 8px;
-    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    border: 1px solid var(--color-border-subtle);
   }
   
   .preview-panel {
     background: var(--color-bg-secondary);
-    border-radius: 8px;
-    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    border: 1px solid var(--color-border-subtle);
   }
   
   @media (max-width: 1024px) {
