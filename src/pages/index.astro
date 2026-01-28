@@ -7,7 +7,14 @@ import { getIcon } from '../components/icons';
 <BaseLayout title="Seeed Solution Toolbox">
   <div class="page">
     <header class="header">
-      <h1 class="title">Toolbox</h1>
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+          <circle cx="20" cy="20" r="8" fill="currentColor"/>
+          <path d="M20 2 L20 12 M20 28 L20 38 M2 20 L12 20 M28 20 L38 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1 class="title">Seeed<span class="title-accent">Toolbox</span></h1>
+      </div>
       <p class="subtitle">IoT 设备配置与编排工具集</p>
       <nav class="nav">
         <a href="https://wiki.seeedstudio.com" target="_blank" class="nav-link">
@@ -66,13 +73,30 @@ import { getIcon } from '../components/icons';
     margin-bottom: var(--spacing-xl);
   }
 
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--seeed-green);
+  }
+
   .title {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-size: clamp(2rem, 6vw, 3rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     color: var(--color-text-primary);
-    margin-bottom: var(--spacing-xs);
+  }
+
+  .title-accent {
+    color: var(--seeed-green);
   }
 
   .subtitle {
@@ -124,32 +148,24 @@ import { getIcon } from '../components/icons';
   }
 
   .section {
-    position: relative;
     padding: var(--spacing-2xl) 0;
   }
 
   .section-title {
-    position: absolute;
-    top: 0;
-    left: 0;
     font-family: var(--font-display);
-    font-size: clamp(4rem, 15vw, 10rem);
+    font-size: clamp(3rem, 10vw, 5rem);
     font-weight: 700;
     letter-spacing: -0.04em;
     color: var(--color-text-primary);
-    opacity: 0.04;
-    pointer-events: none;
-    user-select: none;
-    line-height: 0.85;
-    white-space: nowrap;
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: var(--spacing-sm);
   }
 
   .tool-list {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
-    padding-top: var(--spacing-xl);
   }
 
   .tool-item {
