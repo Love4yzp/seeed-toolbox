@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import ToolLayout from '../../layouts/ToolLayout.astro';
 import ConfigPanel from './components/ConfigPanel.vue';
 import FlowPreview from './components/FlowPreview.vue';
 
@@ -20,22 +19,16 @@ const manifestData = {
 };
 ---
 
-<ToolLayout 
-  title="NodeRED 编排引擎" 
-  icon="🔗"
-  description="快速生成 Node-RED 流程配置，连接 IoT 设备到各种平台"
->
-  <div class="tool-container">
-    <div class="tool-layout">
-      <div class="config-panel">
-        <ConfigPanel client:load manifestData={manifestData} />
-      </div>
-      <div class="preview-panel">
-        <FlowPreview client:load />
-      </div>
+<div class="tool-container">
+  <div class="tool-layout">
+    <div class="config-panel">
+      <ConfigPanel client:load manifestData={manifestData} />
+    </div>
+    <div class="preview-panel">
+      <FlowPreview client:load />
     </div>
   </div>
-</ToolLayout>
+</div>
 
 <style>
   .tool-container {

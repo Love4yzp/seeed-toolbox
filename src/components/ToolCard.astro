@@ -1,33 +1,184 @@
 ---
+import { getIcon } from './icons';
+
 interface Props {
   id: string;
   name: string;
   description: string;
   icon: string;
+  index?: number;
 }
 
-const { id, name, description, icon } = Astro.props;
+const { id, name, description, index = 0 } = Astro.props;
+const delay = index * 0.1;
+const svgIcon = getIcon(id);
 ---
 
-<a href={`/tools/${id}/`} class="tool-card">
-  <span class="icon">{icon}</span>
-  <h3>{name}</h3>
-  <p>{description}</p>
+<a href={`/tools/${id}/`} class="tool-card" style={`--delay: ${delay}s`}>
+  <div class="card-glow"></div>
+  <div class="card-content">
+    <div class="card-header">
+      <span class="card-icon" set:html={svgIcon}></span>
+      <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3 class="card-title">{name}</h3>
+    <p class="card-description">{description}</p>
+    <div class="card-footer">
+      <span class="card-action">
+        <span class="action-text">打开工具</span>
+        <span class="action-icon">→</span>
+      </span>
+    </div>
+  </div>
+  <div class="card-border"></div>
 </a>
 
 <style>
   .tool-card {
-    background: #2a2a2a;
-    padding: 20px;
-    border-radius: 8px;
+    position: relative;
+    display: block;
+    padding: var(--spacing-lg);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
     text-decoration: none;
     color: inherit;
-    transition: transform 0.2s;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    animation: fadeInUp 0.6s ease-out calc(var(--delay, 0s) + 0.6s) both;
   }
+
   .tool-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
   }
-  .icon {
-    font-size: 2rem;
+
+  .card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(var(--seeed-green-rgb), 0.15) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+  }
+
+  .tool-card:hover .card-glow {
+    opacity: 1;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    color: var(--seeed-green);
+    background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-elevated) 100%);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+  }
+
+  .card-icon :global(svg) {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tool-card:hover .card-icon {
+    border-color: var(--seeed-green);
+    box-shadow: 0 0 20px var(--seeed-green-glow);
+  }
+
+  .card-arrow {
+    width: 20px;
+    height: 20px;
+    color: var(--color-text-tertiary);
+    opacity: 0;
+    transform: translate(-8px, 8px);
+    transition: all var(--transition-normal);
+  }
+
+  .tool-card:hover .card-arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+    color: var(--seeed-green);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--spacing-xs);
+    transition: color var(--transition-fast);
+  }
+
+  .tool-card:hover .card-title {
+    color: var(--seeed-green);
+  }
+
+  .card-description {
+    font-size: 0.875rem;
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .card-footer {
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-tertiary);
+    transition: all var(--transition-fast);
+  }
+
+  .tool-card:hover .card-action {
+    color: var(--seeed-green);
+  }
+
+  .action-icon {
+    display: inline-block;
+    transition: transform var(--transition-fast);
+  }
+
+  .tool-card:hover .action-icon {
+    transform: translateX(4px);
+  }
+
+  .card-border {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-subtle);
+    pointer-events: none;
+    transition: border-color var(--transition-normal);
+  }
+
+  .tool-card:hover .card-border {
+    border-color: rgba(var(--seeed-green-rgb), 0.4);
   }
 </style>

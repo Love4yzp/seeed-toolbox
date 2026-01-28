@@ -1,11 +1,96 @@
-<header class="site-header">
-  <h1>Seeed Toolbox</h1>
+---
+interface Props {
+  minimal?: boolean;
+}
+
+const { minimal = false } = Astro.props;
+---
+
+<header class:list={["site-header", { minimal }]}>
+  <a href="/" class="header-logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+      <circle cx="16" cy="16" r="6" fill="currentColor"/>
+      <path d="M16 2 L16 8 M16 24 L16 30 M2 16 L8 16 M24 16 L30 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-text">Seeed<span class="accent">Toolbox</span></span>
+  </a>
+  {!minimal && (
+    <nav class="header-nav">
+      <a href="https://wiki.seeedstudio.com" target="_blank" class="nav-item">Wiki</a>
+      <a href="https://github.com/Seeed-Studio" target="_blank" class="nav-item">GitHub</a>
+    </nav>
+  )}
 </header>
 
 <style>
   .site-header {
-    padding: 20px;
-    background: #1a1a1a;
-    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: rgba(var(--seeed-dark-rgb), 0.5);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .site-header.minimal {
+    background: transparent;
+    border-bottom: none;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-primary);
+    transition: opacity var(--transition-fast);
+  }
+
+  .header-logo:hover {
+    opacity: 0.8;
+  }
+
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    color: var(--seeed-green);
+  }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+  }
+
+  .accent {
+    color: var(--seeed-green);
+  }
+
+  .header-nav {
+    display: flex;
+    gap: var(--spacing-lg);
+  }
+
+  .nav-item {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    transition: color var(--transition-fast);
+  }
+
+  .nav-item:hover {
+    color: var(--seeed-green);
+  }
+
+  @media (max-width: 640px) {
+    .site-header {
+      padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .header-nav {
+      display: none;
+    }
   }
 </style>

@@ -1,19 +1,12 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
 import ConfigSidebar from './components/ConfigSidebar.vue';
 import YamlPreview from './components/YamlPreview.vue';
 ---
 
-<ToolLayout 
-  title="ESPHome 配置生成器" 
-  icon="🔧"
-  description="可视化生成 ESPHome YAML 配置文件，支持 XIAO ESP32 系列"
->
-  <div class="container">
-    <ConfigSidebar client:load />
-    <YamlPreview client:load />
-  </div>
-</ToolLayout>
+<div class="container">
+  <ConfigSidebar client:load />
+  <YamlPreview client:load />
+</div>
 
 <style>
   .container {

@@ -15,11 +15,14 @@ if (!toolMeta) {
   return Astro.redirect('/404');
 }
 
-// Dynamic import the tool component
 const toolModule = await import(`../../../tools/${toolId}/index.ts`);
 const ToolComponent = toolModule.Tool;
 ---
 
-<ToolLayout title={toolMeta.name}>
+<ToolLayout 
+  title={toolMeta.name}
+  toolId={toolMeta.id}
+  description={toolMeta.description}
+>
   <ToolComponent />
 </ToolLayout>

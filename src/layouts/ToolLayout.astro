@@ -1,13 +1,15 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { getIcon } from '../components/icons';
 
 interface Props {
   title: string;
-  icon?: string;
+  toolId?: string;
   description?: string;
 }
 
-const { title, icon, description } = Astro.props;
+const { title, toolId, description } = Astro.props;
+const svgIcon = toolId ? getIcon(toolId) : null;
 ---
 
 <BaseLayout title={title}>
@@ -31,7 +33,7 @@ const { title, icon, description } = Astro.props;
       </div>
       
       <div class="nav-center">
-        {icon && <span class="tool-icon">{icon}</span>}
+        {svgIcon && <span class="tool-icon" set:html={svgIcon}></span>}
         <span class="tool-name">{title}</span>
       </div>
       
@@ -149,7 +151,14 @@ const { title, icon, description } = Astro.props;
   }
 
   .tool-icon {
-    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    color: var(--seeed-green);
+  }
+
+  .tool-icon :global(svg) {
+    width: 20px;
+    height: 20px;
   }
 
   .tool-name {
