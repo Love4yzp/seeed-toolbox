@@ -1,438 +1,248 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ToolCard from '../components/ToolCard.astro';
 import { tools } from '../tools/_registry';
+import { getIcon } from '../components/icons';
 ---
 
 <BaseLayout title="Seeed Solution Toolbox">
-  <div class="page-wrapper">
-    <nav class="nav">
-      <a href="/" class="logo">
-        <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" opacity="0.3"/>
-          <circle cx="20" cy="20" r="8" fill="currentColor"/>
-          <path d="M20 2 L20 12 M20 28 L20 38 M2 20 L12 20 M28 20 L38 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span class="logo-text">Seeed<span class="logo-accent">Toolbox</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="https://wiki.seeedstudio.com" target="_blank" class="nav-link">Wiki</a>
-        <a href="https://github.com/Seeed-Studio" target="_blank" class="nav-link">GitHub</a>
-      </div>
-    </nav>
+  <div class="page">
+    <header class="header">
+      <h1 class="title">Toolbox</h1>
+      <p class="subtitle">IoT 设备配置与编排工具集</p>
+      <nav class="nav">
+        <a href="https://wiki.seeedstudio.com" target="_blank" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Wiki
+        </a>
+        <a href="https://github.com/Seeed-Studio" target="_blank" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+      </nav>
+      <div class="divider"></div>
+    </header>
 
-    <main class="home">
-      <section class="hero">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            <span>IoT Development Tools</span>
-          </div>
-          <h1 class="hero-title">
-            <span class="title-line">Build smarter</span>
-            <span class="title-line title-accent">hardware solutions</span>
-          </h1>
-          <p class="hero-description">
-            开源工具集，简化 IoT 设备配置与编排。从 ESPHome YAML 生成到 Node-RED 流程编排，一站式解决方案。
-          </p>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-value">{tools.length}</span>
-              <span class="stat-label">可用工具</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-value">100%</span>
-              <span class="stat-label">开源免费</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-value">0</span>
-              <span class="stat-label">后端依赖</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="visual-grid">
-            <div class="grid-cell cell-1"></div>
-            <div class="grid-cell cell-2"></div>
-            <div class="grid-cell cell-3"></div>
-            <div class="grid-cell cell-4"></div>
-          </div>
-          <div class="visual-orb"></div>
-        </div>
-      </section>
-
-      <section class="tools-section">
-        <div class="section-header">
-          <span class="section-number">01</span>
-          <h2 class="section-title">工具集</h2>
-          <div class="section-line"></div>
-        </div>
-        
-        <div class="tool-grid">
-          {tools.map((tool, index) => (
-            <ToolCard 
-              id={tool.id}
-              name={tool.name}
-              description={tool.description}
-              icon={tool.icon}
-              index={index}
-            />
+    <main class="main">
+      <section class="section">
+        <h2 class="section-title">Tools</h2>
+        <div class="tool-list">
+          {tools.map((tool) => (
+            <a href={`/tools/${tool.id}/`} class="tool-item">
+              <span class="tool-icon" set:html={getIcon(tool.id)}></span>
+              <div class="tool-info">
+                <span class="tool-name">{tool.name}</span>
+                <span class="tool-desc">{tool.description}</span>
+              </div>
+            </a>
           ))}
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="footer-content">
-        <p class="footer-text">
-          <span class="footer-brand">Seeed Studio</span> · 开源硬件领导者
-        </p>
-        <p class="footer-sub">Built with Astro + Vue · Deployed on Cloudflare</p>
-      </div>
+      <a href="https://www.seeedstudio.com" target="_blank" class="footer-link">Seeed Studio</a>
+      <span class="footer-dot">·</span>
+      <span class="footer-text">开源硬件领导者</span>
     </footer>
   </div>
 </BaseLayout>
 
 <style>
-  .page-wrapper {
+  .page {
     min-height: 100vh;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: var(--spacing-3xl) var(--spacing-xl);
     display: flex;
     flex-direction: column;
   }
 
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-md) var(--spacing-2xl);
-    background: rgba(10, 15, 18, 0.8);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--color-border-subtle);
-    animation: fadeIn 0.6s ease-out;
+  .header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
   }
 
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    color: var(--color-text-primary);
-    transition: opacity var(--transition-fast);
-  }
-
-  .logo:hover {
-    opacity: 0.8;
-  }
-
-  .logo-icon {
-    width: 36px;
-    height: 36px;
-    color: var(--seeed-green);
-  }
-
-  .logo-text {
+  .title {
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: -0.02em;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
   }
 
-  .logo-accent {
-    color: var(--seeed-green);
+  .subtitle {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    margin-bottom: var(--spacing-lg);
   }
 
-  .nav-links {
+  .nav {
     display: flex;
-    gap: var(--spacing-lg);
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
   }
 
   .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
     font-size: 0.875rem;
-    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+  }
+
+  .nav-link:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-tertiary);
+  }
+
+  .nav-link svg {
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+  }
+
+  .divider {
+    width: 50px;
+    height: 2px;
+    background: var(--color-border-subtle);
+    margin: 0 auto;
+  }
+
+  .main {
+    flex: 1;
+  }
+
+  .section {
+    position: relative;
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .section-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 15vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--color-text-primary);
+    opacity: 0.04;
+    pointer-events: none;
+    user-select: none;
+    line-height: 0.85;
+    white-space: nowrap;
+  }
+
+  .tool-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding-top: var(--spacing-xl);
+  }
+
+  .tool-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+    cursor: pointer;
+  }
+
+  .tool-item:hover {
+    background: rgba(var(--seeed-green-rgb), 0.06);
+  }
+
+  .tool-item:hover .tool-icon {
+    color: var(--seeed-green);
+  }
+
+  .tool-item:hover .tool-name {
+    color: var(--seeed-green);
+  }
+
+  .tool-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: var(--color-text-tertiary);
+    transition: color var(--transition-fast);
+    margin-top: 2px;
+  }
+
+  .tool-icon :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tool-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tool-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    transition: color var(--transition-fast);
+  }
+
+  .tool-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-tertiary);
+    line-height: 1.5;
+  }
+
+  .footer {
+    text-align: center;
+    padding-top: var(--spacing-3xl);
+    font-size: 0.8125rem;
+    color: var(--color-text-tertiary);
+  }
+
+  .footer-link {
     color: var(--color-text-secondary);
     transition: color var(--transition-fast);
   }
 
-  .nav-link:hover {
+  .footer-link:hover {
     color: var(--seeed-green);
   }
 
-  .home {
-    flex: 1;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: var(--spacing-3xl) var(--spacing-2xl);
-    width: 100%;
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-3xl);
-    align-items: center;
-    margin-bottom: var(--spacing-3xl);
-    min-height: 60vh;
-  }
-
-  .hero-content {
-    animation: fadeInUp 0.8s ease-out;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-xs) var(--spacing-md);
-    background: rgba(var(--seeed-green-rgb), 0.1);
-    border: 1px solid rgba(var(--seeed-green-rgb), 0.3);
-    border-radius: var(--radius-full);
-    font-size: 0.75rem;
-    font-weight: var(--font-weight-semibold);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--seeed-green);
-    margin-bottom: var(--spacing-lg);
-  }
-
-  .badge-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--seeed-green);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  .hero-title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: var(--font-weight-bold);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin-bottom: var(--spacing-lg);
-  }
-
-  .title-line {
-    display: block;
-  }
-
-  .title-accent {
-    background: linear-gradient(135deg, var(--seeed-green) 0%, var(--seeed-green-light) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-description {
-    font-size: 1.125rem;
-    line-height: var(--line-height-relaxed);
-    color: var(--color-text-secondary);
-    max-width: 480px;
-    margin-bottom: var(--spacing-xl);
-  }
-
-  .hero-stats {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-lg);
-    padding: var(--spacing-lg);
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-lg);
-  }
-
-  .stat {
-    text-align: center;
-    flex: 1;
-  }
-
-  .stat-value {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-weight: var(--font-weight-bold);
-    color: var(--seeed-green);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .stat-label {
-    font-size: 0.75rem;
-    color: var(--color-text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .stat-divider {
-    width: 1px;
-    height: 40px;
-    background: var(--color-border-subtle);
-  }
-
-  .hero-visual {
-    position: relative;
-    height: 400px;
-    animation: fadeIn 1s ease-out 0.3s both;
-  }
-
-  .visual-grid {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: var(--spacing-md);
-  }
-
-  .grid-cell {
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-border-subtle);
-    background: var(--color-bg-secondary);
-    transition: all var(--transition-normal);
-  }
-
-  .grid-cell:hover {
-    border-color: var(--seeed-green);
-    background: rgba(var(--seeed-green-rgb), 0.05);
-  }
-
-  .cell-1 {
-    animation: fadeInUp 0.6s ease-out 0.4s both;
-  }
-  .cell-2 {
-    animation: fadeInUp 0.6s ease-out 0.5s both;
-  }
-  .cell-3 {
-    animation: fadeInUp 0.6s ease-out 0.6s both;
-  }
-  .cell-4 {
-    animation: fadeInUp 0.6s ease-out 0.7s both;
-  }
-
-  .visual-orb {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 120px;
-    height: 120px;
-    background: radial-gradient(circle, var(--seeed-green) 0%, transparent 70%);
-    border-radius: 50%;
-    opacity: 0.6;
-    filter: blur(40px);
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .tools-section {
-    animation: fadeInUp 0.8s ease-out 0.5s both;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-xl);
-  }
-
-  .section-number {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    color: var(--seeed-green);
-    opacity: 0.7;
-  }
-
-  .section-title {
-    font-size: 1.5rem;
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: -0.02em;
-  }
-
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-border-subtle) 0%, transparent 100%);
-  }
-
-  .tool-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: var(--spacing-lg);
-  }
-
-  .footer {
-    padding: var(--spacing-2xl);
-    border-top: 1px solid var(--color-border-subtle);
-    text-align: center;
-  }
-
-  .footer-content {
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  .footer-text {
-    font-size: 0.9375rem;
-    color: var(--color-text-secondary);
-    margin-bottom: var(--spacing-xs);
-  }
-
-  .footer-brand {
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-  }
-
-  .footer-sub {
-    font-size: 0.75rem;
-    color: var(--color-text-tertiary);
-  }
-
-  @media (max-width: 1024px) {
-    .hero {
-      grid-template-columns: 1fr;
-      text-align: center;
-      min-height: auto;
-    }
-
-    .hero-description {
-      max-width: none;
-    }
-
-    .hero-stats {
-      justify-content: center;
-    }
-
-    .hero-visual {
-      display: none;
-    }
+  .footer-dot {
+    margin: 0 var(--spacing-xs);
+    opacity: 0.5;
   }
 
   @media (max-width: 640px) {
+    .page {
+      padding: var(--spacing-xl) var(--spacing-md);
+    }
+
     .nav {
-      padding: var(--spacing-md) var(--spacing-lg);
+      flex-wrap: wrap;
     }
 
-    .home {
-      padding: var(--spacing-xl) var(--spacing-lg);
+    .section-title {
+      font-size: 3rem;
     }
 
-    .hero-title {
-      font-size: 2rem;
-    }
-
-    .hero-stats {
-      flex-direction: column;
-      gap: var(--spacing-md);
-    }
-
-    .stat-divider {
-      width: 60px;
-      height: 1px;
-    }
-
-    .tool-grid {
-      grid-template-columns: 1fr;
+    .tool-item {
+      padding: var(--spacing-sm);
     }
   }
 </style>
