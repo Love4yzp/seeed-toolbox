@@ -1,6 +1,7 @@
-name = "seeed-solution-toolbox"
+name = "seeed-toolbox"
 compatibility_date = "2026-01-26"
 
 [assets]
-directory = "dist"
+directory = "./dist"
+not_found_handling = "404-page"
 
