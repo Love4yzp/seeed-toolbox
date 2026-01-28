@@ -8,13 +8,19 @@ export interface DeviceManifest {
   tags?: string[];
 }
 
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
 export interface Parameter {
   name: string;
-  type: 'string' | 'number' | 'password';
+  type: 'string' | 'number' | 'password' | 'select';
   label: string;
   placeholder?: string;
   required?: boolean;
   default?: string | number;
+  options?: SelectOption[];  // Required when type is 'select'
   validation?: {
     pattern?: string;
     min?: number;

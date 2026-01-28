@@ -5,6 +5,7 @@
     "": {
       "name": "seeed-solution-toolbox",
       "dependencies": {
+        "@flowfuse/flow-renderer": "^0.5.0",
         "@nanostores/vue": "^0.10.0",
         "astro": "^5.0.0",
         "handlebars": "^4.7.8",
@@ -149,6 +150,8 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.25.12", "", { "os": "win32", "cpu": "ia32" }, "sha512-HkqnmmBoCbCwxUKKNPBixiWDGCpQGVsrQfJoVGYLPT41XWF8lHuE5N6WhVia2n4o5QK5M4tYr21827fNhi4byQ=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.25.12", "", { "os": "win32", "cpu": "x64" }, "sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA=="],
+
+    "@flowfuse/flow-renderer": ["@flowfuse/flow-renderer@0.5.0", "", {}, "sha512-8/GECAJ/3srOxVkR76uFwUW6+nN1zbTNt2q0Y8W5rNP+hXZLrse4Q9ChqXoltOgzGjzjOM/18pNK5Prth8pBaw=="],
 
     "@img/colour": ["@img/colour@1.0.0", "", {}, "sha512-A5P/LfWGFSl6nsckYtjw9da+19jB8hkJ6ACTGcDfEJ0aE+l2n2El7dsVM7UVHZQ9s2lmYMWlrS21YLy2IR1LUw=="],
 

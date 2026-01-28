@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useStore } from '@nanostores/vue';
-import { watch, onUnmounted, ref } from 'vue';
+import { watch, onUnmounted, ref, onMounted, nextTick } from 'vue';
 import { compile } from '../../../lib/orchestration/compiler';
 import { $compileOutput, $manifestData, $params, $selectedScenario } from '../stores/orchestrationStore';
 
@@ -11,7 +11,55 @@ const manifestData = useStore($manifestData);
 
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 const copySuccess = ref(false);
+const viewMode = ref<'visual' | 'json'>('visual');
+const rendererContainer = ref<HTMLElement | null>(null);
 
+// Dynamically import FlowRenderer (client-side only)
+async function getFlowRenderer() {
+  const module = await import('@flowfuse/flow-renderer');
+  return module.default;
+}
+
+async function renderVisual() {
+  if (!compileOutput.value?.success) return;
+  
+  await nextTick();
+  await new Promise(resolve => setTimeout(resolve, 100));
+  
+  const container = rendererContainer.value;
+  if (!container) return;
+  
+  try {
+    const FlowRenderer = await getFlowRenderer();
+    
+    container.innerHTML = '';
+    
+    // Filter out config nodes (they have no x/y coordinates and break rendering)
+    const visualNodes = compileOutput.value.flow.filter(node => 
+      node.type === 'tab' || (node.x !== undefined && node.y !== undefined)
+    );
+    
+    const renderer = new FlowRenderer();
+    
+    renderer.renderFlows(
+      visualNodes,
+      {
+        container: container,
+        gridLines: true,
+        zoom: true,
+        autoZoom: true,
+        autoScroll: true,
+        labels: true,
+        images: true,
+        linkLines: true
+      }
+    );
+  } catch (error) {
+    console.error('Failed to render flow visualization:', error);
+  }
+}
+
+// Watch for flow changes and re-render
 watch([params, scenario], () => {
   if (debounceTimer) clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => {
@@ -24,6 +72,20 @@ watch([params, scenario], () => {
     }
   }, 250);
 }, { deep: true });
+
+// Re-render when compile output changes or view mode changes
+watch([compileOutput, viewMode], async () => {
+  if (viewMode.value === 'visual' && compileOutput.value?.success) {
+    await nextTick();
+    renderVisual();
+  }
+}, { immediate: true });
+
+onMounted(() => {
+  if (viewMode.value === 'visual' && compileOutput.value?.success) {
+    renderVisual();
+  }
+});
 
 onUnmounted(() => {
   if (debounceTimer) clearTimeout(debounceTimer);
@@ -58,12 +120,14 @@ function downloadJson() {
   <div class="flow-preview-container">
     <!-- Empty state -->
     <div v-if="compileOutput === null" class="empty-state">
+      <div class="empty-icon">🔌</div>
       <p>请选择设备和场景</p>
+      <p class="empty-hint">配置完成后将自动生成 Node-RED 流程</p>
     </div>
 
     <!-- Error state -->
     <div v-else-if="!compileOutput.success" class="error-block">
-      <h3 class="error-title">编译失败: {{ compileOutput.stage }}</h3>
+      <h3 class="error-title">⚠️ 编译失败: {{ compileOutput.stage }}</h3>
       <ul class="error-list">
         <li v-for="(err, i) in compileOutput.errors" :key="i" class="error-item">
           <span v-if="err.field" class="error-field">{{ err.field }}:</span>
@@ -76,8 +140,30 @@ function downloadJson() {
     <div v-else class="success-block">
       <div class="preview-header">
         <div class="stats">
-          <span class="stat-item">节点数量: {{ compileOutput.nodeCount }}</span>
+          <span class="stat-item">
+            <span class="stat-icon">📦</span>
+            节点数量: {{ compileOutput.nodeCount }}
+          </span>
         </div>
+        
+        <!-- View mode toggle -->
+        <div class="view-toggle">
+          <button 
+            class="toggle-btn" 
+            :class="{ active: viewMode === 'visual' }"
+            @click="viewMode = 'visual'"
+          >
+            🎨 可视化
+          </button>
+          <button 
+            class="toggle-btn" 
+            :class="{ active: viewMode === 'json' }"
+            @click="viewMode = 'json'"
+          >
+            📄 JSON
+          </button>
+        </div>
+        
         <div class="button-group">
           <button 
             class="btn-copy" 
@@ -91,7 +177,17 @@ function downloadJson() {
           </button>
         </div>
       </div>
-      <pre class="json-preview"><code>{{ JSON.stringify(compileOutput.flow, null, 2) }}</code></pre>
+      
+      <!-- Visual preview -->
+      <div v-show="viewMode === 'visual'" class="visual-preview-wrapper">
+        <div ref="rendererContainer" class="flow-renderer-canvas"></div>
+        <div class="visual-hint">
+          <span>💡 滚轮 + Ctrl/⌘ 缩放 | 拖拽平移</span>
+        </div>
+      </div>
+      
+      <!-- JSON preview -->
+      <pre v-show="viewMode === 'json'" class="json-preview"><code>{{ JSON.stringify(compileOutput.flow, null, 2) }}</code></pre>
     </div>
   </div>
 </template>
@@ -108,12 +204,30 @@ function downloadJson() {
 
 .empty-state {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   flex: 1;
   color: var(--color-text-secondary, #888);
-  font-size: 0.95rem;
   text-align: center;
+  padding: 40px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.empty-hint {
+  margin-top: 8px !important;
+  font-size: 0.85rem !important;
+  opacity: 0.7;
 }
 
 .error-block {
@@ -171,19 +285,54 @@ function downloadJson() {
   background-color: var(--color-bg-primary, #1e1e1e);
   border-bottom: 1px solid var(--color-border, #333);
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .stats {
   display: flex;
   gap: 16px;
   align-items: center;
-  flex: 1;
 }
 
 .stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--color-text-secondary, #888);
   font-size: 0.85rem;
   font-weight: 500;
+}
+
+.stat-icon {
+  font-size: 1rem;
+}
+
+.view-toggle {
+  display: flex;
+  background-color: var(--color-bg-tertiary, #333);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.toggle-btn {
+  padding: 6px 12px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary, #888);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  color: var(--color-text-primary, #d4d4d4);
+}
+
+.toggle-btn.active {
+  background-color: var(--color-button-primary, #4CAF50);
+  color: white;
 }
 
 .button-group {
@@ -216,6 +365,37 @@ function downloadJson() {
   color: white;
 }
 
+/* Visual preview styles */
+.visual-preview-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+.flow-renderer-canvas {
+  flex: 1;
+  min-height: 400px;
+  background-color: #fff;
+  border-radius: 0 0 8px 8px;
+}
+
+.visual-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* JSON preview styles */
 .json-preview {
   flex: 1;
   margin: 0;
@@ -238,24 +418,20 @@ function downloadJson() {
   color: inherit;
 }
 
-/* JSON syntax highlighting */
-:deep(.json-number) {
-  color: #4ec9b0;
-}
-
-:deep(.json-string) {
-  color: #ce9178;
-}
-
-:deep(.json-boolean) {
-  color: #569cd6;
-}
-
-:deep(.json-null) {
-  color: #569cd6;
-}
-
-:deep(.json-key) {
-  color: #9cdcfe;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .preview-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .view-toggle {
+    order: -1;
+    align-self: center;
+  }
+  
+  .button-group {
+    justify-content: center;
+  }
 }
 </style>

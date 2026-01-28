@@ -65,20 +65,17 @@ function handleScenarioSelect(scenario: ScenarioManifest | null) {
   $params.set(defaults);
 }
 
-// Handle parameter input changes
 function handleParamInput(
   paramName: string,
   value: string,
-  paramType: 'string' | 'number' | 'password'
+  paramType: 'string' | 'number' | 'password' | 'select'
 ) {
   const current = $params.get();
   
   if (paramType === 'number' && value === '') {
-    // Number empty: delete key to let schema default work
     const { [paramName]: _, ...rest } = current;
     $params.set(rest);
   } else {
-    // String/password: keep empty string (triggers min(1) validation)
     $params.set({ ...current, [paramName]: value });
   }
 }
@@ -87,6 +84,7 @@ function handleParamInput(
 function getInputType(param: Parameter): string {
   if (param.type === 'password') return 'password';
   if (param.type === 'number') return 'number';
+  if (param.type === 'select') return 'select';
   return 'text';
 }
 
@@ -197,7 +195,26 @@ function isRequired(param: Parameter): boolean {
             <span v-if="isRequired(param)" class="required">*</span>
           </label>
           
+          <!-- Select dropdown for enum parameters -->
+          <select
+            v-if="param.type === 'select' && param.options"
+            :value="getParamValue(param)"
+            @change="e => handleParamInput(param.name, (e.target as HTMLSelectElement).value, param.type)"
+            class="param-select"
+          >
+            <option value="" disabled>{{ param.placeholder || '请选择...' }}</option>
+            <option 
+              v-for="opt in param.options" 
+              :key="opt.value"
+              :value="opt.value"
+            >
+              {{ opt.label }}
+            </option>
+          </select>
+          
+          <!-- Regular input for other types -->
           <input
+            v-else
             :type="getInputType(param)"
             :value="getParamValue(param)"
             :placeholder="param.placeholder ?? ''"
@@ -348,6 +365,27 @@ h2 {
 
 .param-input::placeholder {
   color: rgba(255, 255, 255, 0.4);
+}
+
+.param-select {
+  padding: 8px 10px;
+  background-color: var(--color-input-bg, #333);
+  border: 1px solid var(--color-border, #333);
+  border-radius: 4px;
+  color: var(--color-text-primary, rgba(255, 255, 255, 0.87));
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.param-select:hover {
+  border-color: var(--color-border-secondary, #444);
+}
+
+.param-select:focus {
+  outline: none;
+  border-color: var(--color-button-primary, #4CAF50);
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
 }
 
 .param-hint {
