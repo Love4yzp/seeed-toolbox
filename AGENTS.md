@@ -1,12 +1,22 @@
 # AGENTS.md - Seeed Solution Toolbox
 
-**Generated:** 2026-01-28 | **Commit:** 81b88c4 | **Branch:** main
-
-## Overview
-
 Multi-tool IoT platform. Astro 5 Islands + Vue 3.5 + Nanostores. Static output to Cloudflare Pages.
 
-**Current Tools**: ESPHome Config Generator, NodeRED Orchestration Engine
+**Tools**: ESPHome Config Generator, NodeRED Orchestration Engine
+
+## Commands
+
+```bash
+bun install                    # Install dependencies
+bun run dev                    # Dev server at localhost:4321
+bun run build                  # Production build
+bun run preview                # Preview production build
+bun run test                   # Run all tests
+bun run test src/lib/orchestration/compiler  # Run tests in directory
+bun run test -- --testNamePattern="should inject"  # Run tests matching name
+bun run create-tool <id>       # Scaffold new tool (interactive)
+wrangler deploy                # Deploy to Cloudflare Pages
+```
 
 ## Tech Stack
 
@@ -17,143 +27,113 @@ Multi-tool IoT platform. Astro 5 Islands + Vue 3.5 + Nanostores. Static output t
 | State | Nanostores | Cross-island sync, `$` prefix convention |
 | Styling | CSS Variables | Dark theme, `--color-*` tokens |
 | Build | Bun | Package manager + runtime |
-| Deploy | Cloudflare Pages | `wrangler deploy` |
 | Types | TypeScript 5.x | Strict mode via `astro/tsconfigs/strict` |
-| Test | Vitest 3.x | `bun run test`, co-located `__tests__/` |
+| Test | Vitest 3.x | Co-located `__tests__/` directories |
 
 ## Structure
 
 ```
 src/
-├── pages/
-│   ├── index.astro              # Homepage (tool catalog)
-│   └── tools/[tool]/index.astro # Dynamic routing via registry
-├── tools/
-│   ├── _registry.ts             # Tool metadata + getToolById()
-│   └── {tool-name}/             # Self-contained tool modules
-│       ├── meta.ts              # id, name, icon, category, tags
-│       ├── Tool.astro           # Entry + Vue Islands
-│       ├── index.ts             # Public exports
-│       ├── components/          # Vue components
-│       ├── logic/               # Pure TS business logic
-│       ├── stores/              # Nanostores ($prefix)
-│       └── templates/           # Tool-specific templates
-├── lib/
-│   └── orchestration/           # See: src/lib/orchestration/AGENTS.md
-├── content/
-│   └── manifests/               # YAML device/scenario data
-│       ├── devices/             # Device metadata
-│       └── scenarios/           # Scenario + parameters
-├── layouts/                     # BaseLayout, ToolLayout
-├── components/                  # Shared: Header, ToolCard
-├── styles/                      # variables.css, global.css
-└── content.config.ts            # Astro Content Collections schema
+├── pages/                     # Astro routes
+├── tools/                     # Self-contained tool modules
+│   ├── _registry.ts           # Tool metadata + getToolById()
+│   └── {tool-name}/           # Each tool is independent
+│       ├── meta.ts            # id, name, icon, category, tags
+│       ├── Tool.astro         # Entry + Vue Islands
+│       ├── index.ts           # Public exports
+│       ├── components/        # Vue SFCs
+│       ├── logic/             # Pure TS business logic
+│       └── stores/            # Nanostores ($prefix)
+├── lib/orchestration/         # See: src/lib/orchestration/AGENTS.md
+├── content/manifests/         # YAML device/scenario data
+├── layouts/                   # BaseLayout, ToolLayout
+├── components/                # Shared: Header, ToolCard
+└── styles/variables.css       # CSS custom properties
 ```
 
-## Where to Look
+## Code Style
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Add new tool | `src/tools/{name}/` | Follow 6-step process below |
-| Register tool | `src/tools/_registry.ts` | Import meta, add to array |
-| Add device/scenario | `src/content/manifests/` | YAML files, glob-loaded |
-| Shared state | `src/tools/{name}/stores/` | Nanostores atoms |
-| Compiler logic | `src/lib/orchestration/` | Has own AGENTS.md |
-| Global styles | `src/styles/variables.css` | CSS custom properties |
-| Test files | `**/__tests__/*.ts` | Vitest, co-located |
+### Imports
+```typescript
+import { useStore } from '@nanostores/vue';  // External packages first
+import { onMounted, computed } from 'vue';
+import type { DeviceManifest } from '../../../lib/orchestration/types';  // Relative paths only
+import { $selectedDevice } from '../stores/orchestrationStore';  // Local imports last
+```
 
-## Anti-Patterns (THIS PROJECT)
-
-| DO NOT | Reason |
-|--------|--------|
-| Use `@/` path aliases | Not configured; use relative paths |
-| Use Pinia/Vuex | Nanostores is mandatory |
-| Use Content Collections for tools | TypeScript registry pattern only |
-| Import `zod` directly | Use `astro/zod` for Content Collections |
-| Use SSR/hybrid output | Static only (`output: 'static'`) |
-| Skip `client:load` on Vue | Components render as static HTML |
-| Modify plan files | `.sisyphus/plans/*.md` are READ-ONLY |
-
-## Conventions
-
+### Naming
 | Type | Convention | Example |
 |------|------------|---------|
 | Tool ID | kebab-case | `nodered-orchestration` |
-| Vue components | PascalCase | `ConfigPanel.vue` |
+| Vue components | PascalCase.vue | `ConfigPanel.vue` |
 | Stores | $camelCase | `$selectedDevice` |
 | CSS variables | kebab-case | `--color-bg-primary` |
-| Test files | `*.test.ts` or `__tests__/` | `compiler.test.ts` |
-| Imports | Relative paths | `../../../lib/orchestration/` |
+| Test files | `__tests__/*.ts` | `compiler.test.ts` |
 
-## Commands
+### Types
+- Use explicit types, not `any`
+- Prefer interfaces for object shapes
+- Use discriminated unions for results: `{ success: true; data } | { success: false; errors }`
 
-```bash
-bun install          # Install dependencies
-bun run dev          # Dev server at localhost:4321
-bun run build        # Production build
-bun run preview      # Preview production
-bun run test         # Run Vitest
-wrangler deploy      # Deploy to Cloudflare
+### Error Handling
+```typescript
+// Return errors, don't throw (for predictable control flow)
+function validate(params): ValidationResult {
+  if (!params.required) {
+    return { success: false, errors: [{ field: 'required', kind: 'required' }] };
+  }
+  return { success: true, data: params };
+}
+
+// Only throw for truly exceptional cases
+if (!result.success) throw new Error('Expected success: true');  // In tests
 ```
+
+### Vue Components
+```vue
+<script setup lang="ts">
+import { useStore } from '@nanostores/vue';
+import { computed } from 'vue';
+import { $state } from '../stores/store';
+
+const state = useStore($state);
+const derived = computed(() => state.value.toUpperCase());
+</script>
+
+<template>
+  <div class="component-name">
+    {{ derived }}
+  </div>
+</template>
+
+<style scoped>
+.component-name {
+  background: var(--color-bg-secondary);
+}
+</style>
+```
+
+## Anti-Patterns
+
+| DO NOT | DO INSTEAD |
+|--------|------------|
+| `@/` path aliases | Relative paths `../lib/` |
+| Pinia/Vuex | Nanostores |
+| `import * as Handlebars` | `import Handlebars from 'handlebars'` |
+| `import { z } from 'zod'` | `import { z } from 'astro/zod'` |
+| Skip `client:load` on Vue | Always add for interactivity |
+| SSR/hybrid output | Static only |
+| Empty catch blocks | Handle or re-throw with context |
 
 ## Adding a New Tool
 
-1. Create directory: `mkdir -p src/tools/{name}/{components,logic,stores}`
+**Quick**: `bun run create-tool my-tool-name`
 
-2. Create `meta.ts`:
-   ```typescript
-   export const meta = {
-     id: 'tool-name',
-     name: 'Tool Display Name',
-     description: 'What it does',
-     icon: '🔧',
-     category: 'iot',
-     tags: ['tag1', 'tag2'],
-   };
-   ```
-
-3. Create `Tool.astro`:
-   ```astro
-   ---
-   import MyComponent from './components/MyComponent.vue';
-   ---
-   <MyComponent client:load />
-   ```
-
-4. Create `index.ts`:
-   ```typescript
-   export { meta } from './meta';
-   export { default as Tool } from './Tool.astro';
-   ```
-
-5. Register in `_registry.ts`:
-   ```typescript
-   import { meta as newToolMeta } from './tool-name/meta';
-   export const tools: ToolMeta[] = [...existing, newToolMeta];
-   ```
-
-6. Verify: `bun run build && bun run preview`
-
-## Content Collections
-
-Device/scenario manifests use Astro Content Collections:
-
-```typescript
-// src/content.config.ts
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';  // MUST use astro/zod
-
-const devices = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/manifests/devices' }),
-  schema: z.object({ id: z.string(), name: z.string(), ... }),
-});
-```
-
-**Load in Astro frontmatter** (NOT in Vue):
-```typescript
-const devices = await getCollection('devices');
-```
+**Manual**:
+1. `mkdir -p src/tools/{name}/{components,logic,stores}`
+2. Create `meta.ts`, `Tool.astro`, `index.ts`
+3. Register in `_registry.ts`
+4. Verify: `bun run build`
 
 ## Nanostores Pattern
 
@@ -166,16 +146,43 @@ export const $derived = computed([$state], (s) => transform(s));
 
 // Component.vue
 import { useStore } from '@nanostores/vue';
-const state = useStore($state);
+const state = useStore($state);  // Reactive ref
+```
+
+## Testing Pattern
+
+```typescript
+import { describe, it, expect } from 'vitest';
+import { compile } from '../index';
+
+describe('compile()', () => {
+  it('should return success with valid input', () => {
+    const result = compile(scenario, template, params);
+    
+    expect(result.success).toBe(true);
+    if (!result.success) throw new Error('Expected success');  // Type narrowing
+    
+    expect(result.flow).toBeDefined();
+  });
+
+  it('should return error on invalid input', () => {
+    const result = compile(scenario, template, {});
+    
+    expect(result.success).toBe(false);
+    if (result.success) throw new Error('Expected failure');
+    
+    expect(result.errors[0].kind).toBe('required');
+  });
+});
 ```
 
 ## Gotchas
 
-- **Handlebars import**: Use `import Handlebars from 'handlebars'` (default), NOT namespace import
-- **Content config location**: `src/content.config.ts` (NOT `src/content/config.ts`)
-- **Empty number inputs**: Delete key from params (let schema default work)
-- **Empty string inputs**: Keep in params (triggers min(1) validation)
-- **Vue hydration**: Always add `client:load` directive for interactivity
+- **Handlebars**: Default import only, not namespace
+- **Content config**: `src/content.config.ts` (not `src/content/config.ts`)
+- **Empty number inputs**: Delete key from params (let default work)
+- **Empty string inputs**: Keep in params (triggers validation)
+- **Vue hydration**: Missing `client:load` = static HTML only
 
 ## Hierarchy
 

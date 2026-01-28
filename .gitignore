@@ -83,5 +83,9 @@ temp/
 # ----------------------------------------------------------
 # 🤖  AI & AGENT
 # ----------------------------------------------------------
-.opencode/
+.opencode/*
+!.opencode/skills/
+.opencode/skills/*
+!.opencode/skills/seeed-tool-creator/
+
 .sisyphus/
